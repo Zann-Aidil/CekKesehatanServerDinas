@@ -1,0 +1,24 @@
+{
+  "name": "cek-kesehatan-server-dinas",
+  "version": "1.0.0",
+  "description": "Layanan REST API pemantauan ketersediaan endpoint HTTP/HTTPS, latensi, dan sertifikat server aplikasi instansi pemerintah daerah",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "node --watch src/server.ts",
+    "test": "node --test tests/polaStatusLayanan.test.mjs"
+  },
+  "license": "BSD-2-Clause",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "mysql2": "^3.11.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.7.5",
+    "typescript": "^5.6.3"
+  }
+}
