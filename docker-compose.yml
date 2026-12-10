@@ -1,0 +1,53 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: cek-server-dinas-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_lokal
+      MYSQL_DATABASE: db_server_dinas
+      MYSQL_USER: dinas_monitor
+      MYSQL_PASSWORD: dinas_password_lokal
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/skema_server_dinas.sql:/docker-entrypoint-initdb.d/01-skema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password_lokal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: cek-server-dinas-phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "8082:80"
+
+  api:
+    build: .
+    container_name: cek-server-dinas-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: 3090
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: dinas_monitor
+      MYSQL_PASSWORD: dinas_password_lokal
+      MYSQL_DATABASE: db_server_dinas
+    ports:
+      - "3090:3090"
+
+volumes:
+  mysql_data:

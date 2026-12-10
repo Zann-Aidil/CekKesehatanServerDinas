@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Cek Kesehatan Server Dinas",
+    "description": "Koleksi permintaan REST API untuk manajemen daftar endpoint aplikasi pemda, uji probe HTTP/HTTPS, dan evaluasi tingkat keparahan gangguan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3090"
+    }
+  ],
+  "item": [
+    {
+      "name": "Cek Kesehatan Layanan",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Daftar Semua Endpoint Server",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/endpoints"
+      }
+    },
+    {
+      "name": "Tambah Endpoint Server Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"namaAplikasi\": \"API e-Retribusi Pasar\",\n  \"kodeLayanan\": \"SRV-PJK-API\",\n  \"urlEndpoint\": \"https://retribusi.pemda.internal/health\",\n  \"batasWaktuMs\": 2500,\n  \"batasLambatMs\": 900\n}"
+        },
+        "url": "{{baseUrl}}/api/endpoints"
+      }
+    },
+    {
+      "name": "Perbarui Konfigurasi Endpoint",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batasLambatMs\": 1200,\n  \"aktif\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/endpoints/1"
+      }
+    },
+    {
+      "name": "Uji HTTP Probe Satu Endpoint",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/endpoints/1/probe"
+      }
+    },
+    {
+      "name": "Uji HTTP Probe Massal",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/probe-batch"
+      }
+    },
+    {
+      "name": "Evaluasi Status Layanan dan Eskalasi",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/evaluasi?kode=SRV-DUK-API&statusHttp=503&latensiMs=240"
+      }
+    },
+    {
+      "name": "Ringkasan Keparahan Gangguan",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/ringkasan-gangguan"
+      }
+    }
+  ]
+}
