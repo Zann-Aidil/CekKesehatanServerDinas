@@ -162,4 +162,15 @@ describe('Penerjemahan kode layanan dan status HTTP server dinas', () => {
     const profilLangsung = terjemahkanKodeLayanan('SRV-DIK-INT');
     assert.deepEqual(terpetakan.profil, profilLangsung);
   });
+
+  it('9. menandai status Waspada Lambat saat latensi melampaui batas wajar namun HTTP 200', () => {
+    const lambat = evaluasiStatusLayanan({
+      kodeLayanan: 'SRV-PPID-PUB',
+      statusHttp: 200,
+      latensiMs: 1850,
+      batasLambatMs: 1000,
+      sisaHariSertifikat: 45
+    });
+    assert.equal(lambat.tingkatKeparahan, 'Waspada Lambat');
+  });
 });
